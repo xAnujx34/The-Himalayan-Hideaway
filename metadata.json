@@ -1,0 +1,8 @@
+{
+  "name": "The Himalayan Hideaway",
+  "description": "A serene boutique mountain homestay in Mussoorie, Uttarakhand offering three intimate timber-and-stone stays, home-cooked Garhwali hospitality, and personalised stay enquiries.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

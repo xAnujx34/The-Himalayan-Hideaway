@@ -1,0 +1,235 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Booking Enquiry — The Himalayan Hideaway</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="1c70fd893d01366a===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'warm-ivory': '#F7F4EC',
+        'deep-forest-green': '#20382C',
+        'sage-green': '#8D9B84',
+        'warm-sand': '#D9C9AE',
+        'antique-gold': '#B49460',
+        'charcoal': '#252525',
+        'primary': '#20382C',
+        'on-primary': '#F7F4EC',
+        'primary-container': '#CDE9D8',
+        'on-primary-container': '#072015',
+        'secondary': '#3E4A37',
+        'on-secondary': '#F7F4EC',
+        'secondary-container': '#D8E7CD',
+        'on-secondary-container': '#131E0F',
+        'tertiary': '#755A2C',
+        'on-tertiary': '#FFFFFF',
+        'tertiary-container': '#FFEED9',
+        'on-tertiary-container': '#271900',
+        'surface': '#F7F4EC',
+        'surface-container-low': '#F3F1E9',
+        'surface-container': '#E5E2DA',
+        'surface-container-high': '#D9C9AE',
+        'on-surface': '#252525',
+        'on-surface-variant': '#474741',
+        'outline': '#787771',
+        'outline-variant': '#C9C6BF',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '2px',
+        'DEFAULT': '4px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '48px',
+        'section-lg': '80px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Cormorant Garamond"', 'sans-serif'],
+        'headline': ['"Cormorant Garamond"', 'sans-serif'],
+        'title': ['"Manrope"', 'sans-serif'],
+        'body': ['"Manrope"', 'sans-serif'],
+        'label': ['"Manrope"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['64px', { lineHeight: '72px', letterSpacing: '-0.5px', fontWeight: '500' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '500' }],
+        'display-md': ['48px', { lineHeight: '56px', letterSpacing: '-0.25px', fontWeight: '500' }],
+        'display-md-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.2px', fontWeight: '500' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-md': ['28px', { lineHeight: '36px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-sm': ['22px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'body-lg': ['17px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0.15px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.5px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.8px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '1px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '180ms',
+        'surface-enter': '300ms',
+        'surface-exit': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&amp;family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Focused Task Flow Header -->
+    <header class="bg-deep-forest-green text-warm-ivory border-b border-warm-ivory/15">
+      <div class="max-w-5xl mx-auto px-gutter-xl h-20 flex items-center justify-between">
+        <a href="../desktop-home/TheHimalayanHideaway.html" class="inline-flex items-center gap-gutter-xs text-warm-sand hover:text-warm-ivory transition-colors">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+          <span class="font-label text-label-md uppercase" data-design-text-token="label-md">Back to Hideaway</span>
+        </a>
+        <span class="font-headline text-headline-sm text-warm-ivory" data-design-text-token="headline-sm">The Himalayan Hideaway</span>
+        <span class="font-label text-label-sm uppercase text-warm-sand" data-design-text-token="label-sm">Stay Enquiry</span>
+      </div>
+    </header>
+
+    <main class="flex-1 max-w-5xl mx-auto w-full px-gutter-xl py-section-sm grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl">
+
+      <!-- Enquiry Form Column -->
+      <div class="lg:col-span-7">
+        <div class="flex flex-col gap-gutter-sm mb-gutter-xl">
+          <span class="font-label text-label-md uppercase text-tertiary" data-design-text-token="label-md">Reservation Request</span>
+          <h1 class="font-display text-display-md text-on-surface" data-design-text-token="display-md">Plan Your Mountain Stay</h1>
+          <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+            This is a direct stay enquiry—not an automated instant booking. Share your preferred dates and our hosts will reply with availability.
+          </p>
+        </div>
+
+        <form id="full-enquiry-form" class="bg-surface-container-low border border-outline-variant rounded-md p-gutter-xl flex flex-col gap-gutter-lg">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Check-in Date</span>
+              <input type="date" required value="2026-12-18" class="w-full px-3.5 py-2.5 bg-surface border border-outline-variant rounded-sm text-body-md focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+            </label>
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Check-out Date</span>
+              <input type="date" required value="2026-12-21" class="w-full px-3.5 py-2.5 bg-surface border border-outline-variant rounded-sm text-body-md focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+            </label>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md">
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Adults</span>
+              <select class="w-full px-3.5 py-2.5 bg-surface border border-outline-variant rounded-sm text-body-md focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+                <option>1 Adult</option>
+                <option selected>2 Adults</option>
+                <option>3 Adults</option>
+                <option>4 Adults</option>
+              </select>
+            </label>
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Children</span>
+              <select class="w-full px-3.5 py-2.5 bg-surface border border-outline-variant rounded-sm text-body-md focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+                <option selected>0 Children</option>
+                <option>1 Child</option>
+                <option>2 Children</option>
+              </select>
+            </label>
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Room Preference</span>
+              <select class="w-full px-3.5 py-2.5 bg-surface border border-outline-variant rounded-sm text-body-md focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+                <option>The Valley View (₹2,499+)</option>
+                <option>The Pinewood Suite (₹3,999+)</option>
+                <option selected>The Himalayan Cottage (₹5,999+)</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md pt-gutter-sm border-t border-outline-variant">
+            <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Full Name</span>
+              <input type="text" required placeholder="Aarav Mehta" class="w-full px-3.5 py-2.5 bg-surface border border-outline-variant rounded-sm text-body-md focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+            </label>
+            <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Email Address</span>
+              <div class="relative flex items-center">
+                <span class="material-symbols-outlined text-title-md text-on-surface-variant absolute left-3 pointer-events-none" aria-hidden="true">mail</span>
+                <input type="email" required placeholder="guest@example.com" class="w-full pl-10 pr-3.5 py-2.5 bg-surface border border-outline-variant rounded-sm text-body-md focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+              </div>
+            </label>
+          </div>
+
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Special Requests (Optional)</span>
+            <textarea rows="3" placeholder="Evening bonfire, Garhwali dinner, or local cab pickup..." class="w-full px-3.5 py-2.5 bg-surface border border-outline-variant rounded-sm text-body-md focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none"></textarea>
+          </label>
+
+          <button type="submit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full py-3 bg-primary text-on-primary rounded-sm border border-primary hover:bg-secondary transition-colors cursor-pointer">
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Send Stay Enquiry</span>
+          </button>
+
+          <div id="enquiry-success" class="hidden p-gutter-md bg-secondary-container text-on-secondary-container border border-secondary rounded-sm text-body-md">
+            <p data-design-text-token="body-md">Thank you. Your stay enquiry has been recorded for demonstration purposes—our hosts would respond within 24 hours.</p>
+          </div>
+        </form>
+      </div>
+
+      <!-- Summary Sidebar -->
+      <aside class="lg:col-span-5 flex flex-col gap-gutter-lg">
+        <div class="bg-surface-container-high border border-outline-variant rounded-md overflow-hidden">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrDca95Tllceus9dkr-hylw8LUf9LKaQysmEeXie-WP-8qbxIFSRqnIGMyTkqAb4U6JCX2gPFf9-bhtK27wumD5cA8NO8zMpRb8MBIFxuiaZgc9ViV_s6NIBXGOPMJBeeSzdmqZEx1sx9t9QL1c61wCgwLvH_b74rkrHrUiVAgmpyIu7bXB3Bl7dDgZWdEMQ8uVVoiGm_rzrYB13SsgDu95Dm9zHnGZwfjpYTAgEgKwrsjqzW1CzGjWasW_B6LpfpNM" alt="The Himalayan Cottage" class="w-full aspect-[4/3] object-cover border-b border-outline-variant" data-stitch-original-src="931fc533dde92d4a===../../images/room_himalayan_cottage.jpg">
+          <div class="p-gutter-lg flex flex-col gap-gutter-sm">
+            <span class="font-label text-label-md uppercase text-primary" data-design-text-token="label-md">Selected Accommodation</span>
+            <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">The Himalayan Cottage</h2>
+            <p class="font-body text-title-md text-primary tabular-nums" data-design-text-token="title-md">Starting from ₹5,999 / night</p>
+            <p class="font-body text-body-sm text-on-surface-variant text-pretty" data-design-text-token="body-sm">
+              Includes spacious living area, outdoor seating, panoramic mountain views, and complimentary Wi-Fi.
+            </p>
+          </div>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <script>
+    document.getElementById('full-enquiry-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      document.getElementById('enquiry-success').classList.remove('hidden');
+    });
+  </script>
+
+
+</body></html>

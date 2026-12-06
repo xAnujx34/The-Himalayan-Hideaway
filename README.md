@@ -1,11 +1,26 @@
-<div align="center">
+# The Himalayan Hideaway — Boutique Mountain Homestay
 
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
+A responsive boutique homestay website for **The Himalayan Hideaway** in Mussoorie, Uttarakhand, built with React, TypeScript, and Tailwind CSS.
 
-  <h1>Built with AI Studio</h2>
+## Project Structure
 
-  <p>The fastest path from prompt to production with Gemini.</p>
+- `src/config/propertyConfig.ts` — Centralized business configuration (property name, address, phone, WhatsApp number, email, check-in/out times, map URL, social links, policies, and `demoMode` flag).
+- `src/data/rooms.ts` — Room catalogue (`The Valley View`, `The Pinewood Suite`, `The Himalayan Cottage`), starting INR rates, capacities, amenities, calendar-day night calculations, and occupancy validation.
+- `src/data/siteContent.ts` — Amenities, mountain experiences, asymmetric gallery metadata, illustrative sample guest stories, nearby attractions, and FAQ items.
+- `src/components/` — Modular UI views (`HomeView`, `RoomDetailsView`, `BookingEnquiryView`, `BookingEnquiryBar`, `GalleryLightbox`, `Header`, `Footer`, `ExperienceIllustration`, `ResilientImage`).
 
-  <a href="https://aistudio.google.com/apps">Start building</a>
+## Adapting for Live Property Launch
 
-</div>
+1. Open `src/config/propertyConfig.ts`:
+   - Replace `addressLines`, `phone`, `email`, `mapUrl`, and `socialLinks` with verified business details.
+   - Set `whatsappNumber` to digits only with country code (for example `'9198XXXXXXXX'`) and set `demoMode: false` to enable direct WhatsApp enquiry submission.
+2. Update `index.html` (`<meta name="robots" ...>`) and `public/robots.txt` when ready for search engine indexing.
+
+## Local Development & Build
+
+```bash
+npm install
+npm run dev       # Starts Vite development server on port 3000
+npm run lint      # Runs TypeScript type-checking
+npm run build     # Builds production bundle into dist/
+```

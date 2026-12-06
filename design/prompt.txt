@@ -1,0 +1,279 @@
+Act as a senior frontend architect, hospitality website developer and UI/UX implementation specialist.
+Build a complete, professional, responsive boutique homestay website named "The Himalayan Hideaway" using the attached Google Stitch design as the primary reference.
+Preserve the design's editorial layout, elegant typography, luxury aesthetic, natural colours and photographic storytelling.
+TECH STACK:
+- React
+- TypeScript
+- Tailwind CSS
+- Lucide React
+- React Router if needed for individual room pages
+- Native or accessible lightweight date inputs
+- CSS-based animations
+- Static local data
+- No paid APIs or unnecessary backend dependencies
+BRAND:
+Name: The Himalayan Hideaway
+Location: Mussoorie, Uttarakhand, India
+Tagline: Escape the Ordinary. Embrace the Mountains.
+Currency: INR
+VISUAL SYSTEM:
+- Ivory: #F7F4EC
+- Forest Green: #20382C
+- Sage Green: #8D9B84
+- Sand: #D9C9AE
+- Antique Gold: #B49460
+- Charcoal: #252525
+- Heading font: Cormorant Garamond
+- Body font: Manrope
+IMPLEMENT THE FOLLOWING FEATURES:
+1. HEADER
+- Elegant mountain-inspired logo.
+- Transparent navigation over hero.
+- Solid navigation background on scroll.
+- Desktop navigation.
+- Accessible mobile hamburger menu.
+- Book Your Stay CTA.
+- Smooth scrolling to page sections.
+2. HERO
+Create a cinematic Himalayan mountain retreat hero.
+Headline:
+"Somewhere Between the Clouds and Calm."
+Include:
+- Supporting description.
+- Explore Our Rooms CTA.
+- Discover the Hideaway CTA.
+- Subtle entrance animations.
+3. BOOKING ENQUIRY BAR
+Build a functional reservation enquiry interface.
+Inputs:
+- Check-in date
+- Check-out date
+- Adults
+- Children
+- Room preference
+Room options:
+- Any available room
+- Valley View
+- Pinewood Suite
+- Himalayan Cottage
+Validation:
+- Check-in cannot be before today.
+- Check-out must be after check-in.
+- Minimum one adult.
+- Validate occupancy against selected room capacity.
+- Display clear error messages.
+When the visitor clicks Check Availability:
+- Validate all fields.
+- Open the booking enquiry summary.
+- Display selected dates and guests.
+- Display estimated accommodation cost if a specific room is selected.
+- Clearly explain that actual availability must be confirmed by the property.
+Do not simulate a real inventory system or claim that a room is available.
+4. ROOM COLLECTION
+Create structured room data containing:
+ROOM 1:
+Name: The Valley View
+Starting rate: ₹2,499 per night
+Maximum guests: 2
+Amenities:
+- Queen-size bed
+- Mountain-facing windows
+- Private bathroom
+- Wi-Fi
+ROOM 2:
+Name: The Pinewood Suite
+Starting rate: ₹3,999 per night
+Maximum guests: 3
+Amenities:
+- King-size bed
+- Private balcony
+- Valley views
+- Breakfast included
+ROOM 3:
+Name: The Himalayan Cottage
+Starting rate: ₹5,999 per night
+Maximum guests: 4
+Amenities:
+- Private cottage
+- Living area
+- Outdoor seating
+- Panoramic mountain views
+Each room card must include:
+- Room photograph.
+- Description.
+- Starting price.
+- Guest capacity.
+- Main amenities.
+- View Details button.
+- Enquire Now button.
+5. ROOM DETAILS
+Implement dedicated room detail pages or accessible full-detail modals.
+Include:
+- Multiple photographs.
+- Room description.
+- Complete amenity list.
+- Maximum occupancy.
+- Starting price.
+- Check-in and check-out information.
+- Booking enquiry CTA.
+Clicking Enquire Now must populate the room preference in the enquiry form.
+6. ACCOMMODATION PRICE ESTIMATOR
+Calculate the number of nights from selected dates using calendar-day differences.
+Calculate:
+Estimated accommodation cost = number of nights × starting nightly room rate.
+Example:
+Pinewood Suite for 3 nights:
+3 × ₹3,999 = ₹11,997
+Display:
+- Selected room.
+- Number of nights.
+- Guest count.
+- Nightly starting rate.
+- Estimated subtotal.
+Explain that taxes, seasonal prices, extra guest fees and actual availability require confirmation.
+Do not fabricate discounts or pretend the estimated price is a final confirmed quotation.
+7. BOOKING ENQUIRY FORM
+Collect:
+- Guest name
+- Phone number
+- Optional email
+- Check-in date
+- Check-out date
+- Adults
+- Children
+- Selected room
+- Special requests
+Prefill booking information from the initial enquiry bar.
+Validate required fields and display clear error states.
+8. WHATSAPP BOOKING ENQUIRY
+Generate a professionally formatted message:
+"Hello, I would like to enquire about a stay at The Himalayan Hideaway.
+Name:
+Check-in:
+Check-out:
+Number of nights:
+Adults:
+Children:
+Room preference:
+Estimated accommodation cost:
+Special requests:
+Please confirm availability and final pricing."
+If a valid business WhatsApp number is configured, allow the visitor to review the message and continue to WhatsApp.
+Otherwise, show the generated enquiry in a demo modal with a Copy Enquiry button.
+Never claim a reservation has been confirmed.
+9. AMENITIES SECTION
+Create reusable amenity components for:
+- Wi-Fi
+- Mountain views
+- Home-cooked meals
+- Parking
+- Bonfire on request
+- Outdoor seating
+- Hot water
+- Travel assistance
+10. EXPERIENCES
+Create editorial sections for:
+- Sunrise watching
+- Nature walks
+- Evening bonfires
+- Garhwali cuisine
+- Local sightseeing
+Use balanced image-and-text layouts with subtle transitions.
+11. GALLERY
+Create an asymmetric image grid.
+Implement:
+- Clickable images.
+- Fullscreen image lightbox.
+- Next and previous controls.
+- Image counter.
+- Keyboard controls.
+- Escape key to close.
+- Mobile swipe support if practical.
+12. SAMPLE TESTIMONIALS
+Create three clearly labelled illustrative guest testimonials.
+Do not add false ratings, fake awards or unsupported third-party endorsements.
+13. LOCATION
+Display:
+- Configurable property address.
+- Map placeholder.
+- Nearby attractions.
+- Travel assistance description.
+- Get Directions CTA.
+Do not invent precise distances or travel times.
+14. FAQ
+Create an accessible accordion covering:
+- Check-in and check-out.
+- Food availability.
+- Parking.
+- Children.
+- Extra guests.
+- Wi-Fi.
+- Cancellation enquiries.
+- Bonfire arrangements.
+15. FINAL CTA
+Create a cinematic full-width image section.
+Headline:
+"The Mountains Are Calling."
+Include a Plan Your Stay button that scrolls to the enquiry form.
+16. FOOTER
+- Brand logo.
+- Contact information.
+- Navigation.
+- Social links.
+- Property policies.
+- Dynamic copyright year.
+- Discreet concept website disclaimer.
+RESPONSIVENESS:
+- Fully responsive from 320px to 1920px.
+- No horizontal overflow.
+- Responsive booking forms.
+- Mobile-friendly room cards.
+- Accessible date selectors.
+- Non-obstructive sticky booking CTA on mobile.
+ANIMATION:
+- Subtle scroll reveal.
+- Gentle image transitions.
+- Restrained hover effects.
+- Smooth navigation.
+- Respect prefers-reduced-motion.
+SEO:
+- Semantic HTML.
+- Descriptive page titles.
+- Meta descriptions.
+- Open Graph metadata.
+- Descriptive image alt text.
+- Proper heading hierarchy.
+- Sitemap and robots configuration where appropriate.
+- Prevent indexing of the fictional demo until real business details are supplied.
+PERFORMANCE:
+- Lazy-load gallery and room imagery.
+- Use optimized image formats where available.
+- Prevent layout shifts.
+- Minimize unnecessary dependencies.
+- Avoid loading oversized images on mobile.
+PROJECT ARCHITECTURE:
+Create reusable React components and separate configuration and data files.
+Central business configuration must contain:
+- Property name
+- Address
+- Phone
+- WhatsApp number
+- Email
+- Check-in time
+- Check-out time
+- Map URL
+- Social links
+- Property policies
+- Demo mode flag
+Keep room descriptions, rates, capacity, images and amenities in a separate rooms data file.
+All business information should be easy to replace when adapting the website for a paying client.
+Use legally usable photography or replaceable local image placeholders.
+Do not add:
+- Fake booking confirmations
+- Fake room availability
+- Payment gateways
+- User authentication
+- Unnecessary AI features
+- Nonfunctional interface elements
+Generate every required project file and a README containing setup, configuration, build and deployment instructions.
+Test the application thoroughly and fix compilation errors, console errors, broken interactions and mobile responsiveness problems before completion. You can hotlink images from the html
