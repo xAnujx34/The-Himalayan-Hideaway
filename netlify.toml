@@ -5,7 +5,7 @@
 [build.environment]
   NODE_ENV = "production"
   VITE_SITE_URL = "https://the-himalayan-hideaway.netlify.app"
-  VITE_ALLOW_INDEXING = "false"
+  VITE_ALLOW_INDEXING = "true"
 
 [[redirects]]
   from = "/*"
