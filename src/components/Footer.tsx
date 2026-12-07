@@ -21,6 +21,7 @@ export const Footer: React.FC<FooterProps> = React.memo(
         className="cv-auto bg-primary text-on-primary pt-12 pb-24 md:pb-10 border-t border-antique-gold/30 scroll-mt-20"
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <h2 className="sr-only">Site Navigation and Contact Information</h2>
           <div className="grid grid-cols-1 md:grid-cols-12 gap-8 pb-10 border-b border-warm-ivory/15">
             <div className="md:col-span-5 flex flex-col gap-4">
               <div className="flex items-center gap-2.5">
@@ -34,7 +35,12 @@ export const Footer: React.FC<FooterProps> = React.memo(
               </p>
               <div className="flex flex-col gap-1 text-sm text-warm-sand">
                 <span>{propertyConfig.email}</span>
-                <span className="tabular-nums">{propertyConfig.phone}</span>
+                <a
+                  href={`tel:${propertyConfig.phone.replace(/\s+/g, '')}`}
+                  className="tabular-nums hover:text-warm-ivory transition-colors w-fit"
+                >
+                  {propertyConfig.phone}
+                </a>
               </div>
             </div>
 
@@ -44,40 +50,52 @@ export const Footer: React.FC<FooterProps> = React.memo(
               </h3>
               <ul className="flex flex-col gap-2 text-sm text-warm-ivory/85">
                 <li>
-                  <button
-                    type="button"
-                    onClick={() => onNavigateHome('our-stay')}
-                    className="hover:text-warm-sand transition-colors cursor-pointer"
+                  <a
+                    href="/#our-stay"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      onNavigateHome('our-stay');
+                    }}
+                    className="inline-block py-0.5 hover:text-warm-sand transition-colors"
                   >
                     Our Stay
-                  </button>
+                  </a>
                 </li>
                 <li>
-                  <button
-                    type="button"
-                    onClick={() => onNavigateHome('rooms')}
-                    className="hover:text-warm-sand transition-colors cursor-pointer"
+                  <a
+                    href="/#rooms"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      onNavigateHome('rooms');
+                    }}
+                    className="inline-block py-0.5 hover:text-warm-sand transition-colors"
                   >
                     Rooms
-                  </button>
+                  </a>
                 </li>
                 <li>
-                  <button
-                    type="button"
-                    onClick={() => onNavigateHome('experiences')}
-                    className="hover:text-warm-sand transition-colors cursor-pointer"
+                  <a
+                    href="/#experiences"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      onNavigateHome('experiences');
+                    }}
+                    className="inline-block py-0.5 hover:text-warm-sand transition-colors"
                   >
                     Experiences
-                  </button>
+                  </a>
                 </li>
                 <li>
-                  <button
-                    type="button"
-                    onClick={() => onNavigateHome('gallery')}
-                    className="hover:text-warm-sand transition-colors cursor-pointer"
+                  <a
+                    href="/#gallery"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      onNavigateHome('gallery');
+                    }}
+                    className="inline-block py-0.5 hover:text-warm-sand transition-colors"
                   >
                     Gallery
-                  </button>
+                  </a>
                 </li>
               </ul>
             </div>
@@ -88,40 +106,49 @@ export const Footer: React.FC<FooterProps> = React.memo(
               </h3>
               <ul className="flex flex-col gap-2 text-sm text-warm-ivory/85">
                 <li>
-                  <button
-                    type="button"
-                    onClick={onOpenBookingEnquiry}
-                    className="hover:text-warm-sand transition-colors cursor-pointer"
+                  <a
+                    href="/?view=enquiry"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      onOpenBookingEnquiry();
+                    }}
+                    className="inline-block py-0.5 hover:text-warm-sand transition-colors"
                   >
                     Booking Enquiry Form
-                  </button>
+                  </a>
                 </li>
                 <li>
-                  <button
-                    type="button"
-                    onClick={onOpenRoomDetails}
-                    className="hover:text-warm-sand transition-colors cursor-pointer"
+                  <a
+                    href="/?view=room&room=cottage"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      onOpenRoomDetails();
+                    }}
+                    className="inline-block py-0.5 hover:text-warm-sand transition-colors"
                   >
                     Room Details &amp; Policies
-                  </button>
+                  </a>
                 </li>
                 <li>
                   <button
                     type="button"
                     onClick={() => setPoliciesOpen(true)}
-                    className="hover:text-warm-sand transition-colors cursor-pointer"
+                    className="py-0.5 hover:text-warm-sand transition-colors cursor-pointer"
                   >
                     House Rules &amp; Terms
                   </button>
                 </li>
                 <li>
-                  <button
-                    type="button"
-                    onClick={() => onNavigateHome('location')}
-                    className="hover:text-warm-sand transition-colors cursor-pointer"
+                  <a
+                    href="/#location"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      onNavigateHome('location');
+                    }}
+                    className="inline-block py-0.5 hover:text-warm-sand transition-colors"
                   >
                     Location &amp; Travel
-                  </button>
+                  </a>
                 </li>
               </ul>
             </div>
@@ -135,13 +162,9 @@ export const Footer: React.FC<FooterProps> = React.memo(
                   <li key={social.label}>
                     <a
                       href={social.href}
-                      onClick={(e) => {
-                        if (social.href === '#contact') {
-                          e.preventDefault();
-                          onOpenBookingEnquiry();
-                        }
-                      }}
-                      className="hover:text-warm-sand transition-colors"
+                      target={social.external ? '_blank' : undefined}
+                      rel={social.external ? 'noopener noreferrer' : undefined}
+                      className="inline-block py-0.5 hover:text-warm-sand transition-colors"
                     >
                       {social.label}
                     </a>
@@ -155,7 +178,7 @@ export const Footer: React.FC<FooterProps> = React.memo(
             <p className="tabular-nums">
               © {currentYear} {propertyConfig.propertyName}, Mussoorie. All rights reserved.
             </p>
-            <p className="font-label text-[11px] font-medium uppercase tracking-wider text-warm-sand/85">
+            <p className="font-label text-xs font-medium uppercase tracking-wider text-warm-sand/85">
               Concept Hospitality Website · Fictional Demonstration Brand
             </p>
           </div>
@@ -178,9 +201,9 @@ export const Footer: React.FC<FooterProps> = React.memo(
                 <span className="font-label text-xs font-semibold uppercase tracking-wider text-tertiary">
                   Homestay Guidelines
                 </span>
-                <h3 id="policies-modal-title" className="font-headline text-2xl font-semibold text-on-surface">
+                <h2 id="policies-modal-title" className="font-headline text-2xl font-semibold text-on-surface">
                   Property Policies
-                </h3>
+                </h2>
               </div>
               <button
                 type="button"
@@ -194,7 +217,7 @@ export const Footer: React.FC<FooterProps> = React.memo(
             <div className="flex flex-col gap-4">
               {propertyConfig.policies.map((policy) => (
                 <div key={policy.title} className="border-b border-outline-variant/60 pb-3 last:border-b-0 last:pb-0">
-                  <h4 className="font-title text-sm font-semibold text-on-surface">{policy.title}</h4>
+                  <h3 className="font-title text-sm font-semibold text-on-surface">{policy.title}</h3>
                   <p className="font-body text-sm text-on-surface-variant mt-1 leading-relaxed">
                     {policy.detail}
                   </p>

@@ -1,23 +1,23 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://himalayanhideaway.example/</loc>
+    <loc>https://the-himalayan-hideaway.netlify.app/</loc>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://himalayanhideaway.example/?view=room&amp;room=valley</loc>
+    <loc>https://the-himalayan-hideaway.netlify.app/?view=room&amp;room=valley</loc>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://himalayanhideaway.example/?view=room&amp;room=pinewood</loc>
+    <loc>https://the-himalayan-hideaway.netlify.app/?view=room&amp;room=pinewood</loc>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://himalayanhideaway.example/?view=room&amp;room=cottage</loc>
+    <loc>https://the-himalayan-hideaway.netlify.app/?view=room&amp;room=cottage</loc>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://himalayanhideaway.example/?view=enquiry</loc>
+    <loc>https://the-himalayan-hideaway.netlify.app/?view=enquiry</loc>
     <priority>0.7</priority>
   </url>
 </urlset>

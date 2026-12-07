@@ -2,9 +2,10 @@ export interface PropertyConfig {
   propertyName: string;
   tagline: string;
   locationLabel: string;
+  siteUrl: string;
   addressLines: string[];
   phone: string;
-  whatsappNumber: string; // Digits only with country code (e.g. '919800000000') when live; empty string uses demo preview modal
+  whatsappNumber: string; // Digits only with country code (e.g. '917078817866')
   email: string;
   checkInTime: string;
   checkOutTime: string;
@@ -12,20 +13,35 @@ export interface PropertyConfig {
   socialLinks: {
     label: string;
     href: string;
+    external?: boolean;
   }[];
   policies: {
     title: string;
     detail: string;
   }[];
+  /**
+   * Controls WhatsApp enquiry redirect vs preview-only mode.
+   */
   demoMode: boolean;
+  /**
+   * Portfolio / fictional business indexing guard.
+   * When false (default), the site emits noindex/nofollow meta tags, X-Robots-Tag,
+   * and Disallow: / in robots.txt so search engines do not index the fictional demo.
+   * Set VITE_ALLOW_INDEXING=true when adapting this site for a real business.
+   */
+  allowIndexing: boolean;
   currency: 'INR';
   currencySymbol: string;
 }
+
+const envSiteUrl = (import.meta.env.VITE_SITE_URL || 'https://the-himalayan-hideaway.netlify.app').replace(/\/+$/, '');
+const envAllowIndexing = import.meta.env.VITE_ALLOW_INDEXING === 'true';
 
 export const propertyConfig: PropertyConfig = {
   propertyName: 'The Himalayan Hideaway',
   tagline: 'Escape the Ordinary. Embrace the Mountains.',
   locationLabel: 'Mussoorie · Uttarakhand',
+  siteUrl: envSiteUrl,
   addressLines: [
     'Upper Ridge Lane, Near Landour Cantt',
     'Mussoorie, Uttarakhand, India',
@@ -38,8 +54,16 @@ export const propertyConfig: PropertyConfig = {
   checkOutTime: '11:00 AM',
   mapUrl: 'https://maps.google.com/?q=Mussoorie,Uttarakhand,India',
   socialLinks: [
-    { label: 'Instagram', href: '#contact' },
-    { label: 'Pinterest', href: '#contact' },
+    {
+      label: 'WhatsApp Enquiries',
+      href: 'https://wa.me/917078817866',
+      external: true,
+    },
+    {
+      label: 'Mussoorie Area Map',
+      href: 'https://maps.google.com/?q=Mussoorie,Uttarakhand,India',
+      external: true,
+    },
   ],
   policies: [
     {
@@ -60,6 +84,7 @@ export const propertyConfig: PropertyConfig = {
     },
   ],
   demoMode: false,
+  allowIndexing: envAllowIndexing,
   currency: 'INR',
   currencySymbol: '₹',
 };

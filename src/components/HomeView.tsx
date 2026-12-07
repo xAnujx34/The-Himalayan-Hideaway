@@ -114,7 +114,7 @@ export const HomeView: React.FC<HomeViewProps> = React.memo(
     };
 
     return (
-      <div className="flex-1 flex flex-col">
+      <main className="flex-1 flex flex-col">
         {/* 1. HERO SECTION & 2. BOOKING ENQUIRY BAR */}
         <section className="relative min-h-[680px] lg:min-h-[760px] flex flex-col justify-between bg-deep-forest-green text-warm-ivory overflow-hidden">
           <ResilientImage
@@ -146,20 +146,26 @@ export const HomeView: React.FC<HomeViewProps> = React.memo(
               A peaceful mountain retreat where slow mornings, fresh air and unforgettable views await.
             </p>
             <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 sm:gap-4 pt-2">
-              <button
-                type="button"
-                onClick={() => scrollToSection('rooms')}
-                className="inline-flex items-center justify-center px-6 py-3.5 bg-warm-ivory text-deep-forest-green rounded-sm border border-warm-ivory hover:bg-warm-sand transition-colors duration-150 cursor-pointer font-label text-sm font-semibold whitespace-nowrap"
+              <a
+                href="#rooms"
+                onClick={(e) => {
+                  e.preventDefault();
+                  scrollToSection('rooms');
+                }}
+                className="inline-flex items-center justify-center px-6 py-3.5 bg-warm-ivory text-deep-forest-green rounded-sm border border-warm-ivory hover:bg-warm-sand transition-colors duration-150 font-label text-sm font-semibold whitespace-nowrap"
               >
                 Explore Our Rooms
-              </button>
-              <button
-                type="button"
-                onClick={() => scrollToSection('our-stay')}
-                className="inline-flex items-center justify-center px-6 py-3.5 bg-deep-forest-green/70 text-warm-ivory rounded-sm border border-warm-ivory/70 hover:bg-deep-forest-green transition-colors duration-150 cursor-pointer font-label text-sm font-semibold whitespace-nowrap"
+              </a>
+              <a
+                href="#our-stay"
+                onClick={(e) => {
+                  e.preventDefault();
+                  scrollToSection('our-stay');
+                }}
+                className="inline-flex items-center justify-center px-6 py-3.5 bg-deep-forest-green/70 text-warm-ivory rounded-sm border border-warm-ivory/70 hover:bg-deep-forest-green transition-colors duration-150 font-label text-sm font-semibold whitespace-nowrap"
               >
                 Discover the Hideaway
-              </button>
+              </a>
             </div>
           </div>
         </div>
@@ -169,16 +175,19 @@ export const HomeView: React.FC<HomeViewProps> = React.memo(
           id="enquiry-section"
           className="relative z-10 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 pb-8 sm:pb-10 flex flex-col gap-4 animate-hero-enter-delayed"
         >
-          <button
-            type="button"
-            onClick={() => scrollToSection('our-stay')}
-            className="hidden sm:inline-flex items-center gap-1.5 text-warm-sand hover:text-warm-ivory transition-colors w-fit cursor-pointer"
+          <a
+            href="#our-stay"
+            onClick={(e) => {
+              e.preventDefault();
+              scrollToSection('our-stay');
+            }}
+            className="hidden sm:inline-flex items-center gap-1.5 text-warm-sand hover:text-warm-ivory transition-colors w-fit"
           >
             <ArrowDown className="w-4 h-4" aria-hidden="true" />
-            <span className="font-label text-[11px] font-medium uppercase tracking-widest">
+            <span className="font-label text-xs font-medium uppercase tracking-widest">
               Scroll to explore
             </span>
-          </button>
+          </a>
 
           <BookingEnquiryBar
             draft={draft}
@@ -301,20 +310,28 @@ export const HomeView: React.FC<HomeViewProps> = React.memo(
                 </div>
 
                 <footer className="p-6 pt-4 border-t border-outline-variant flex items-center gap-3">
-                  <button
-                    type="button"
-                    onClick={() => onOpenRoomDetails(room.id)}
-                    className="flex-1 text-center px-4 py-2.5 border border-primary text-primary rounded-sm hover:bg-surface-container-low transition-colors duration-150 cursor-pointer font-label text-sm font-semibold whitespace-nowrap"
+                  <a
+                    href={`/?view=room&room=${room.id}`}
+                    aria-label={`View details for ${room.name}`}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      onOpenRoomDetails(room.id);
+                    }}
+                    className="flex-1 text-center px-4 py-2.5 border border-primary text-primary rounded-sm hover:bg-surface-container-low transition-colors duration-150 font-label text-sm font-semibold whitespace-nowrap"
                   >
                     View Details
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => onOpenBookingEnquiry(room.id)}
-                    className="flex-1 text-center px-4 py-2.5 bg-primary text-on-primary rounded-sm border border-primary hover:bg-secondary transition-colors duration-150 cursor-pointer font-label text-sm font-semibold whitespace-nowrap"
+                  </a>
+                  <a
+                    href={`/?view=enquiry&room=${room.id}`}
+                    aria-label={`Enquire now for ${room.name}`}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      onOpenBookingEnquiry(room.id);
+                    }}
+                    className="flex-1 text-center px-4 py-2.5 bg-primary text-on-primary rounded-sm border border-primary hover:bg-secondary transition-colors duration-150 font-label text-sm font-semibold whitespace-nowrap"
                   >
                     Enquire Now
-                  </button>
+                  </a>
                 </footer>
               </article>
             ))}
@@ -656,33 +673,39 @@ export const HomeView: React.FC<HomeViewProps> = React.memo(
           <p className="font-body text-base sm:text-lg text-warm-ivory/90 text-pretty">
             Make your next escape a memorable one.
           </p>
-          <button
-            type="button"
-            onClick={() => onOpenBookingEnquiry()}
-            className="inline-flex items-center justify-center px-7 py-3.5 bg-warm-ivory text-deep-forest-green rounded-sm border border-warm-ivory hover:bg-warm-sand transition-colors duration-150 cursor-pointer font-label text-sm font-semibold whitespace-nowrap"
+          <a
+            href="/?view=enquiry"
+            onClick={(e) => {
+              e.preventDefault();
+              onOpenBookingEnquiry();
+            }}
+            className="inline-flex items-center justify-center px-7 py-3.5 bg-warm-ivory text-deep-forest-green rounded-sm border border-warm-ivory hover:bg-warm-sand transition-colors duration-150 font-label text-sm font-semibold whitespace-nowrap"
           >
             Plan Your Stay
-          </button>
+          </a>
         </div>
       </section>
 
       {/* Compact Sticky Mobile Booking CTA (<=15% mobile viewport height together with header) */}
       <div className="md:hidden fixed bottom-0 inset-x-0 z-30 bg-surface border-t border-outline-variant px-4 py-2.5 flex items-center justify-between gap-4 shadow-sm">
         <div className="flex flex-col">
-          <span className="font-label text-[10px] font-semibold uppercase tracking-wider text-tertiary">
+          <span className="font-label text-xs font-semibold uppercase tracking-wider text-tertiary">
             Stays from
           </span>
           <span className="font-title text-sm font-semibold text-on-surface tabular-nums">
             ₹2,499 / night
           </span>
         </div>
-        <button
-          type="button"
-          onClick={() => onOpenBookingEnquiry()}
-          className="px-5 py-2.5 bg-primary text-on-primary rounded-sm font-label text-xs font-semibold whitespace-nowrap cursor-pointer"
+        <a
+          href="/?view=enquiry"
+          onClick={(e) => {
+            e.preventDefault();
+            onOpenBookingEnquiry();
+          }}
+          className="px-5 py-2.5 bg-primary text-on-primary rounded-sm font-label text-xs font-semibold whitespace-nowrap"
         >
           Book Your Stay
-        </button>
+        </a>
       </div>
 
       {/* Lazy-Loaded Gallery Lightbox (downloaded only on demand) */}
@@ -714,9 +737,9 @@ export const HomeView: React.FC<HomeViewProps> = React.memo(
                 <span className="font-label text-xs font-semibold uppercase tracking-wider text-tertiary">
                   Arrival &amp; Directions
                 </span>
-                <h3 id="directions-title" className="font-headline text-2xl font-semibold text-on-surface">
+                <h2 id="directions-title" className="font-headline text-2xl font-semibold text-on-surface">
                   Reaching {propertyConfig.propertyName}
-                </h3>
+                </h2>
               </div>
               <button
                 type="button"
@@ -742,21 +765,22 @@ export const HomeView: React.FC<HomeViewProps> = React.memo(
               >
                 Open Mussoorie Area Map
               </a>
-              <button
-                type="button"
-                onClick={() => {
+              <a
+                href="/?view=enquiry"
+                onClick={(e) => {
+                  e.preventDefault();
                   setDirectionsOpen(false);
                   onOpenBookingEnquiry();
                 }}
-                className="px-4 py-2.5 bg-primary text-on-primary rounded-sm font-label text-xs font-semibold uppercase tracking-wider hover:bg-secondary cursor-pointer"
+                className="px-4 py-2.5 bg-primary text-on-primary rounded-sm font-label text-xs font-semibold uppercase tracking-wider hover:bg-secondary"
               >
                 Request Cab Assistance
-              </button>
+              </a>
             </div>
           </div>
         </div>
       )}
-    </div>
+    </main>
   );
   }
 );

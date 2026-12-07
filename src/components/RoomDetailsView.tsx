@@ -82,29 +82,31 @@ export const RoomDetailsView: React.FC<RoomDetailsViewProps> = ({
 
   return (
     <main className="flex-1 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-8 sm:py-12 flex flex-col gap-8">
-      {/* Room Switcher Tabs */}
+      {/* Room Switcher Links */}
       <div className="flex flex-wrap items-center justify-between gap-4 border-b border-outline-variant pb-4">
-        <div className="flex flex-wrap items-center gap-2" role="tablist" aria-label="Select room">
+        <nav className="flex flex-wrap items-center gap-2" aria-label="Switch room view">
           {orderedTabs.map((tabRoom) => {
             const isSelected = tabRoom.id === room.id;
             return (
-              <button
+              <a
                 key={tabRoom.id}
-                type="button"
-                role="tab"
-                aria-selected={isSelected}
-                onClick={() => onSelectRoomId(tabRoom.id)}
-                className={`px-4 py-2 rounded-sm font-label text-xs font-semibold uppercase tracking-wider transition-colors duration-150 cursor-pointer whitespace-nowrap shrink-0 ${
+                href={`/?view=room&room=${tabRoom.id}`}
+                aria-current={isSelected ? 'page' : undefined}
+                onClick={(e) => {
+                  e.preventDefault();
+                  onSelectRoomId(tabRoom.id);
+                }}
+                className={`px-4 py-2 rounded-sm font-label text-xs font-semibold uppercase tracking-wider transition-colors duration-150 whitespace-nowrap shrink-0 ${
                   isSelected
                     ? 'bg-primary text-on-primary border border-primary'
                     : 'border border-outline-variant text-on-surface hover:border-primary bg-surface'
                 }`}
               >
                 {tabRoom.name}
-              </button>
+              </a>
             );
           })}
-        </div>
+        </nav>
         <span className="font-label text-xs font-semibold uppercase tracking-wider text-tertiary">
           {propertyConfig.locationLabel}
         </span>
@@ -121,7 +123,7 @@ export const RoomDetailsView: React.FC<RoomDetailsViewProps> = ({
           </h1>
         </div>
         <div className="lg:col-span-4 lg:text-right flex flex-col gap-1">
-          <span className="font-label text-[11px] font-medium uppercase tracking-widest text-on-surface-variant">
+          <span className="font-label text-xs font-medium uppercase tracking-widest text-on-surface-variant">
             Starting Tariff
           </span>
           <p className="font-headline text-3xl sm:text-4xl font-semibold text-primary tabular-nums">
@@ -227,9 +229,9 @@ export const RoomDetailsView: React.FC<RoomDetailsViewProps> = ({
               <span className="font-label text-xs font-semibold uppercase tracking-wider text-tertiary">
                 Direct Stay Enquiry
               </span>
-              <h3 className="font-headline text-2xl sm:text-3xl font-semibold text-on-surface mt-1">
+              <h2 className="font-headline text-2xl sm:text-3xl font-semibold text-on-surface mt-1">
                 Plan Your Stay Here
-              </h3>
+              </h2>
             </div>
 
             <div className="flex items-center justify-between text-sm border-b border-outline-variant pb-3">
@@ -250,13 +252,16 @@ export const RoomDetailsView: React.FC<RoomDetailsViewProps> = ({
               Share your preferred dates and guest count. Our team responds personally to confirm availability, meal preferences, and travel assistance.
             </p>
 
-            <button
-              type="button"
-              onClick={() => onEnquireForRoom(room.id)}
-              className="w-full py-3.5 bg-primary text-on-primary text-center rounded-sm font-label text-sm font-semibold hover:bg-secondary transition-colors duration-150 cursor-pointer"
+            <a
+              href={`/?view=enquiry&room=${room.id}`}
+              onClick={(e) => {
+                e.preventDefault();
+                onEnquireForRoom(room.id);
+              }}
+              className="w-full py-3.5 bg-primary text-on-primary text-center rounded-sm font-label text-sm font-semibold hover:bg-secondary transition-colors duration-150"
             >
-              Enquire for This Room
-            </button>
+              Enquire for {room.name}
+            </a>
 
             <p className="font-body text-xs text-on-surface-variant text-center">
               No online payment required at enquiry stage.

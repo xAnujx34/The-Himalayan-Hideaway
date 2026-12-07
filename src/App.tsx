@@ -64,14 +64,59 @@ export default function App() {
   }, []);
 
   useEffect(() => {
+    const baseUrl = propertyConfig.siteUrl;
+    let title = `${propertyConfig.propertyName} | Mountain Homestay in Mussoorie`;
+    let description =
+      'Escape to The Himalayan Hideaway in Mussoorie, Uttarakhand. Explore three intimate timber-and-stone stays, Garhwali home cooking, and mountain views.';
+    let canonical = `${baseUrl}/`;
+
     if (activePage === 'room') {
       const room = getRoomById(selectedRoomId);
-      document.title = `${room?.name || 'Room Details'} — ${propertyConfig.propertyName}`;
+      const roomName = room?.name || 'Room Details';
+      title = `${roomName} | ${propertyConfig.propertyName}`;
+      description = room
+        ? `${room.name} in Mussoorie for up to ${room.maxGuests} guests, starting from ₹${room.startingRate.toLocaleString('en-IN')}/night. ${room.shortDescription}`
+        : description;
+      canonical = `${baseUrl}/?view=room&room=${selectedRoomId}`;
     } else if (activePage === 'enquiry') {
-      document.title = `Booking Enquiry — ${propertyConfig.propertyName}`;
-    } else {
-      document.title = `${propertyConfig.propertyName} — Boutique Mountain Homestay, Mussoorie`;
+      title = `Stay Enquiry | ${propertyConfig.propertyName}, Mussoorie`;
+      description =
+        'Send a direct stay enquiry to The Himalayan Hideaway in Mussoorie. Estimate accommodation tariffs and confirm dates directly with our hosts.';
+      canonical = `${baseUrl}/?view=enquiry`;
     }
+
+    document.title = title;
+
+    const setMeta = (selector: string, attr: 'name' | 'property', key: string, content: string) => {
+      let el = document.head.querySelector<HTMLMetaElement>(selector);
+      if (!el) {
+        el = document.createElement('meta');
+        el.setAttribute(attr, key);
+        document.head.appendChild(el);
+      }
+      el.setAttribute('content', content);
+    };
+
+    setMeta('meta[name="description"]', 'name', 'description', description);
+    setMeta(
+      'meta[name="robots"]',
+      'name',
+      'robots',
+      propertyConfig.allowIndexing ? 'index, follow' : 'noindex, nofollow'
+    );
+    setMeta('meta[property="og:title"]', 'property', 'og:title', title);
+    setMeta('meta[property="og:description"]', 'property', 'og:description', description);
+    setMeta('meta[property="og:url"]', 'property', 'og:url', canonical);
+    setMeta('meta[name="twitter:title"]', 'name', 'twitter:title', title);
+    setMeta('meta[name="twitter:description"]', 'name', 'twitter:description', description);
+
+    let canonicalEl = document.head.querySelector<HTMLLinkElement>('link[rel="canonical"]');
+    if (!canonicalEl) {
+      canonicalEl = document.createElement('link');
+      canonicalEl.setAttribute('rel', 'canonical');
+      document.head.appendChild(canonicalEl);
+    }
+    canonicalEl.setAttribute('href', canonical);
   }, [activePage, selectedRoomId]);
 
   const syncUrl = useCallback((page: ActivePage, roomId?: RoomId) => {
@@ -160,7 +205,7 @@ export default function App() {
     <div id="top" className="min-h-screen flex flex-col bg-surface text-on-surface">
       {activePage === 'home' && (
         <div className="bg-primary text-on-primary border-b border-antique-gold/30 py-2 px-4 text-center">
-          <p className="font-label text-[11px] sm:text-xs font-semibold uppercase tracking-widest">
+          <p className="font-label text-xs font-semibold uppercase tracking-widest">
             Your mountain escape awaits.
           </p>
         </div>

@@ -426,9 +426,9 @@ export const BookingEnquiryView: React.FC<BookingEnquiryViewProps> = ({
                 <span className="font-label text-xs font-semibold uppercase tracking-wider text-tertiary">
                   {isLiveWhatsAppConfigured ? 'Ready to Send via WhatsApp' : 'Demo Enquiry Preview'}
                 </span>
-                <h3 id="enquiry-modal-title" className="font-headline text-2xl font-semibold text-on-surface">
+                <h2 id="enquiry-modal-title" className="font-headline text-2xl font-semibold text-on-surface">
                   Your Formatted Stay Enquiry
-                </h3>
+                </h2>
               </div>
               <button
                 type="button"

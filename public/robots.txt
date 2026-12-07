@@ -1,2 +1,4 @@
+# Portfolio demonstration mode: indexing is intentionally disabled by default.
+# To enable search engine indexing for a real deployment, build with VITE_ALLOW_INDEXING=true.
 User-agent: *
 Disallow: /

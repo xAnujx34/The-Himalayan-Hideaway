@@ -62,34 +62,43 @@ export const Header: React.FC<HeaderProps> = React.memo(
     return (
       <header className="sticky top-0 z-40 bg-deep-forest-green text-warm-ivory border-b border-warm-ivory/15">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-4">
-          <button
-            type="button"
-            onClick={() => onNavigateHome()}
-            className="inline-flex items-center gap-2 text-warm-sand hover:text-warm-ivory transition-colors duration-150 cursor-pointer whitespace-nowrap shrink-0 min-h-[40px]"
+          <a
+            href="/"
+            onClick={(e) => {
+              e.preventDefault();
+              onNavigateHome();
+            }}
+            className="inline-flex items-center gap-2 text-warm-sand hover:text-warm-ivory transition-colors duration-150 whitespace-nowrap shrink-0 min-h-[44px]"
           >
             <ArrowLeft className="w-4 h-4" aria-hidden="true" />
             <span className="font-label text-xs font-semibold uppercase tracking-wider">Back to Hideaway</span>
-          </button>
+          </a>
 
-          <button
-            type="button"
-            onClick={() => onNavigateHome()}
-            className="hidden sm:flex items-center gap-2.5 text-warm-ivory cursor-pointer whitespace-nowrap shrink-0"
+          <a
+            href="/"
+            onClick={(e) => {
+              e.preventDefault();
+              onNavigateHome();
+            }}
+            className="hidden sm:flex items-center gap-2.5 text-warm-ivory whitespace-nowrap shrink-0"
           >
             <MountainLogo width={26} height={20} />
             <span className="font-headline text-xl sm:text-2xl font-semibold tracking-tight">
               {propertyConfig.propertyName}
             </span>
-          </button>
+          </a>
 
           {activePage === 'room' ? (
-            <button
-              type="button"
-              onClick={onNavigateEnquiry}
-              className="px-4 sm:px-6 py-2.5 bg-warm-ivory text-deep-forest-green rounded-sm font-label text-sm font-semibold hover:bg-warm-sand transition-colors duration-150 cursor-pointer whitespace-nowrap shrink-0"
+            <a
+              href="/?view=enquiry"
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigateEnquiry();
+              }}
+              className="px-4 sm:px-6 py-2.5 bg-warm-ivory text-deep-forest-green rounded-sm font-label text-sm font-semibold hover:bg-warm-sand transition-colors duration-150 whitespace-nowrap shrink-0"
             >
               Enquire Now
-            </button>
+            </a>
           ) : (
             <span className="font-label text-xs font-medium uppercase tracking-widest text-warm-sand whitespace-nowrap shrink-0">
               {subpageRightLabel || 'Stay Enquiry'}
@@ -143,13 +152,16 @@ export const Header: React.FC<HeaderProps> = React.memo(
 
           {/* Zone 3: 1 Primary Action + Mobile Menu Toggle */}
           <div className="flex items-center gap-3 shrink-0">
-            <button
-              type="button"
-              onClick={() => onNavigateHome('enquiry-section')}
-              className="hidden sm:inline-flex items-center justify-center px-5 py-2.5 bg-warm-ivory text-deep-forest-green rounded-sm border border-warm-ivory hover:bg-warm-sand transition-colors duration-150 cursor-pointer whitespace-nowrap shrink-0 font-label text-sm font-semibold"
+            <a
+              href="#enquiry-section"
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigateHome('enquiry-section');
+              }}
+              className="hidden sm:inline-flex items-center justify-center px-5 py-2.5 bg-warm-ivory text-deep-forest-green rounded-sm border border-warm-ivory hover:bg-warm-sand transition-colors duration-150 whitespace-nowrap shrink-0 font-label text-sm font-semibold"
             >
               Book Your Stay
-            </button>
+            </a>
 
             <button
               type="button"
@@ -226,16 +238,17 @@ export const Header: React.FC<HeaderProps> = React.memo(
             </a>
           </nav>
 
-          <button
-            type="button"
-            onClick={() => {
+          <a
+            href="/?view=enquiry"
+            onClick={(e) => {
+              e.preventDefault();
               setMobileDrawerOpen(false);
               onNavigateEnquiry();
             }}
-            className="w-full min-h-[44px] py-3.5 bg-warm-ivory text-deep-forest-green text-center rounded-sm font-label text-sm font-semibold hover:bg-warm-sand transition-colors cursor-pointer"
+            className="w-full min-h-[44px] py-3.5 bg-warm-ivory text-deep-forest-green text-center rounded-sm font-label text-sm font-semibold hover:bg-warm-sand transition-colors"
           >
             Book Your Stay
-          </button>
+          </a>
         </div>
       )}
     </>
