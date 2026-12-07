@@ -1,3 +1,5 @@
+import { ImageAssetKey } from './images';
+
 export interface AmenityItem {
   id: string;
   title: string;
@@ -21,7 +23,7 @@ export interface ExperienceItem {
   title: string;
   description: string;
   visualType: 'photo' | 'illustration';
-  imageSrc?: string;
+  asset?: ImageAssetKey;
   imageAlt?: string;
   illustrationKey?: 'nature-walk' | 'garhwali-cuisine' | 'local-sightseeing';
 }
@@ -34,7 +36,7 @@ export const EXPERIENCES: ExperienceItem[] = [
     description:
       'Step onto the stone terrace with a warm cup of ginger chai as first light touches the distant Garhwal ridges and valley mist slowly lifts through the pines.',
     visualType: 'photo',
-    imageSrc: '/src/assets/images/welcome_veranda_tea_1796582475459.jpg',
+    asset: 'welcome-veranda',
     imageAlt: 'Morning ginger chai on the wooden veranda overlooking misty Himalayan peaks at sunrise',
   },
   {
@@ -53,7 +55,7 @@ export const EXPERIENCES: ExperienceItem[] = [
     description:
       'As mountain air turns crisp after dusk, gather around a crackling cedarwood firepit with woollen shawls, roasted snacks, and quiet stargazing.',
     visualType: 'photo',
-    imageSrc: '/src/assets/images/himalayan_dusk_bonfire_1796582476502.jpg',
+    asset: 'dusk-bonfire',
     imageAlt: 'Warm evening stone bonfire under twilight pine trees overlooking Himalayan valleys',
   },
   {
@@ -78,68 +80,75 @@ export const EXPERIENCES: ExperienceItem[] = [
 
 export interface GalleryItem {
   id: string;
-  src: string;
+  asset: ImageAssetKey;
   alt: string;
   label: string;
   caption: string;
   colSpanClass: string;
   heightClass: string;
+  sizes: string;
 }
 
 export const GALLERY_ITEMS: GalleryItem[] = [
   {
     id: 'cottage-exterior',
-    src: '/src/assets/images/hero_cottage_mist_1796582475173.jpg',
+    asset: 'hero-cottage',
     alt: 'Stone and timber cottage exterior surrounded by misty deodar pines',
     label: 'Cottage Exterior',
     caption: 'Cottage Exterior — Misty Deodar Ridge',
     colSpanClass: 'md:col-span-7',
     heightClass: 'h-72 md:h-80',
+    sizes: '(max-width: 767px) 100vw, 58vw',
   },
   {
     id: 'balcony',
-    src: '/src/assets/images/welcome_veranda_tea_1796582475459.jpg',
+    asset: 'welcome-veranda',
     alt: 'Wooden homestay veranda overlooking misty Mussoorie hills with morning chai',
     label: 'Veranda & Morning Chai',
     caption: 'Veranda — Morning Calm Above the Pines',
     colSpanClass: 'md:col-span-5',
     heightClass: 'h-72 md:h-80',
+    sizes: '(max-width: 767px) 100vw, 42vw',
   },
   {
     id: 'room-pinewood',
-    src: '/src/assets/images/room_pinewood_suite_1796582475370.jpg',
+    asset: 'room-pinewood',
     alt: 'Warm cedar-lined Pinewood Suite interior with private balcony',
     label: 'The Pinewood Suite',
     caption: 'Room Interiors — The Pinewood Suite',
     colSpanClass: 'md:col-span-4',
     heightClass: 'h-64',
+    sizes: '(max-width: 767px) 100vw, 33vw',
   },
   {
     id: 'room-valley',
-    src: '/src/assets/images/room_valley_view_1796582475194.jpg',
+    asset: 'room-valley',
     alt: 'The Valley View bedroom with mountain-facing windows',
     label: 'The Valley View',
     caption: 'Morning Light — The Valley View Corner Room',
     colSpanClass: 'md:col-span-4',
     heightClass: 'h-64',
+    sizes: '(max-width: 767px) 100vw, 33vw',
   },
   {
     id: 'room-cottage',
-    src: '/src/assets/images/room_himalayan_cottage_1796582475963.jpg',
+    asset: 'room-cottage',
     alt: 'The Himalayan Cottage living area with stone hearth',
     label: 'Stone Hearth Living',
     caption: 'The Himalayan Cottage — Hearth & Dining Nook',
     colSpanClass: 'md:col-span-4',
     heightClass: 'h-64',
+    sizes: '(max-width: 767px) 100vw, 33vw',
   },
   {
     id: 'mountain-views',
-    src: '/src/assets/images/himalayan_dusk_bonfire_1796582476502.jpg',
+    asset: 'dusk-bonfire',
     alt: 'Panoramic Himalayan mountain ridges at twilight with bonfire terrace',
     label: 'Mountain Views at Dusk',
     caption: 'Mountain Views — Garhwal Horizon at Dusk',
     colSpanClass: 'md:col-span-12',
     heightClass: 'h-64 md:h-72',
+    sizes: '(max-width: 1280px) 100vw, 1216px',
   },
 ];
 

@@ -1,5 +1,24 @@
 @import "tailwindcss";
 
+/* Metric-adjusted local font fallbacks to minimize CLS during webfont swap */
+@font-face {
+  font-family: "Cormorant Fallback";
+  src: local("Georgia"), local("Times New Roman");
+  ascent-override: 93%;
+  descent-override: 28%;
+  line-gap-override: 0%;
+  size-adjust: 88%;
+}
+
+@font-face {
+  font-family: "Manrope Fallback";
+  src: local("Arial"), local("Helvetica Neue"), local("Liberation Sans");
+  ascent-override: 102%;
+  descent-override: 28%;
+  line-gap-override: 0%;
+  size-adjust: 103%;
+}
+
 @theme {
   --color-warm-ivory: #F7F4EC;
   --color-deep-forest-green: #20382C;
@@ -32,11 +51,11 @@
   --color-error: #BA1A1A;
   --color-on-error: #FFFFFF;
 
-  --font-display: "Cormorant Garamond", Georgia, serif;
-  --font-headline: "Cormorant Garamond", Georgia, serif;
-  --font-title: "Manrope", system-ui, sans-serif;
-  --font-body: "Manrope", system-ui, sans-serif;
-  --font-label: "Manrope", system-ui, sans-serif;
+  --font-display: "Cormorant Garamond", "Cormorant Fallback", Georgia, serif;
+  --font-headline: "Cormorant Garamond", "Cormorant Fallback", Georgia, serif;
+  --font-title: "Manrope", "Manrope Fallback", system-ui, sans-serif;
+  --font-body: "Manrope", "Manrope Fallback", system-ui, sans-serif;
+  --font-label: "Manrope", "Manrope Fallback", system-ui, sans-serif;
 }
 
 @layer base {
@@ -52,6 +71,12 @@
   }
 }
 
+/* Defer layout and paint work for below-the-fold sections */
+.cv-auto {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 640px;
+}
+
 @keyframes subtleFadeUp {
   from {
     opacity: 0;
@@ -64,11 +89,11 @@
 }
 
 .animate-hero-enter {
-  animation: subtleFadeUp 420ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: subtleFadeUp 360ms cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 .animate-hero-enter-delayed {
-  animation: subtleFadeUp 520ms cubic-bezier(0.16, 1, 0.3, 1) 100ms both;
+  animation: subtleFadeUp 440ms cubic-bezier(0.16, 1, 0.3, 1) 80ms both;
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -93,9 +93,11 @@ export const GalleryLightbox: React.FC<GalleryLightboxProps> = ({
 
         <figure className="max-w-4xl w-full flex flex-col items-center gap-4">
           <ResilientImage
-            src={currentItem.src}
+            asset={currentItem.asset}
             alt={currentItem.alt}
+            sizes="(max-width: 1024px) 92vw, 896px"
             loading="eager"
+            decoding="sync"
             fallbackTitle={currentItem.label}
             className="max-h-[70vh] w-auto max-w-full object-contain rounded-sm border border-warm-ivory/20"
           />
@@ -123,3 +125,5 @@ export const GalleryLightbox: React.FC<GalleryLightboxProps> = ({
     </div>
   );
 };
+
+export default GalleryLightbox;

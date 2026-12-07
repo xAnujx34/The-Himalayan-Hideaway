@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { Suspense, lazy, useState } from 'react';
 import {
   Armchair,
   ArrowDown,
@@ -33,8 +33,9 @@ import {
 } from '../data/siteContent';
 import { BookingEnquiryBar, EnquiryDraft } from './BookingEnquiryBar';
 import { ExperienceIllustration } from './ExperienceIllustration';
-import { GalleryLightbox } from './GalleryLightbox';
 import { ResilientImage } from './ResilientImage';
+
+const GalleryLightbox = lazy(() => import('./GalleryLightbox'));
 
 interface HomeViewProps {
   draft: EnquiryDraft;
@@ -99,34 +100,34 @@ function renderGeneralAmenityIcon(
   }
 }
 
-export const HomeView: React.FC<HomeViewProps> = ({
-  draft,
-  onChangeDraft,
-  onOpenRoomDetails,
-  onOpenBookingEnquiry,
-}) => {
-  const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
-  const [openFaqId, setOpenFaqId] = useState<string>('checkin-checkout');
-  const [directionsOpen, setDirectionsOpen] = useState(false);
+export const HomeView: React.FC<HomeViewProps> = React.memo(
+  ({ draft, onChangeDraft, onOpenRoomDetails, onOpenBookingEnquiry }) => {
+    const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
+    const [openFaqId, setOpenFaqId] = useState<string>('checkin-checkout');
+    const [directionsOpen, setDirectionsOpen] = useState(false);
 
-  const scrollToSection = (id: string) => {
-    const el = document.getElementById(id);
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
-  };
+    const scrollToSection = (id: string) => {
+      const el = document.getElementById(id);
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    };
 
-  return (
-    <div className="flex-1 flex flex-col">
-      {/* 1. HERO SECTION & 2. BOOKING ENQUIRY BAR */}
-      <section className="relative min-h-[680px] lg:min-h-[760px] flex flex-col justify-between bg-deep-forest-green text-warm-ivory overflow-hidden">
-        <ResilientImage
-          src="/src/assets/images/hero_cottage_mist_1796582475173.jpg"
-          alt="Stone and timber cottage of The Himalayan Hideaway nestled among misty deodar pines in Mussoorie"
-          loading="eager"
-          fallbackTitle={propertyConfig.propertyName}
-          className="absolute inset-0 w-full h-full object-cover"
-        />
+    return (
+      <div className="flex-1 flex flex-col">
+        {/* 1. HERO SECTION & 2. BOOKING ENQUIRY BAR */}
+        <section className="relative min-h-[680px] lg:min-h-[760px] flex flex-col justify-between bg-deep-forest-green text-warm-ivory overflow-hidden">
+          <ResilientImage
+            asset="hero-cottage"
+            sizes="100vw"
+            alt="Stone and timber cottage of The Himalayan Hideaway nestled among misty deodar pines in Mussoorie"
+            loading="eager"
+            decoding="sync"
+            fetchPriority="high"
+            fallbackTitle={propertyConfig.propertyName}
+            pictureClassName="contents"
+            className="absolute inset-0 w-full h-full object-cover"
+          />
         <div
           className="absolute inset-0 bg-gradient-to-t from-deep-forest-green/90 via-deep-forest-green/65 to-deep-forest-green/55"
           aria-hidden="true"
@@ -188,13 +189,15 @@ export const HomeView: React.FC<HomeViewProps> = ({
       </section>
 
       {/* 3. WELCOME SECTION */}
-      <section id="our-stay" className="py-16 lg:py-20 bg-surface border-b border-outline-variant scroll-mt-20">
+      <section id="our-stay" className="cv-auto py-16 lg:py-20 bg-surface border-b border-outline-variant scroll-mt-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
           <div className="lg:col-span-6">
             <figure className="border border-outline-variant rounded-md overflow-hidden bg-surface-container-low">
               <ResilientImage
-                src="/src/assets/images/welcome_veranda_tea_1796582475459.jpg"
+                asset="welcome-veranda"
+                sizes="(max-width: 1023px) 100vw, 50vw"
                 alt="Warm timber veranda overlooking misty Mussoorie hills with morning ginger tea"
+                loading="lazy"
                 fallbackTitle="Morning Veranda"
                 className="w-full aspect-[4/3] object-cover"
               />
@@ -237,7 +240,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
       {/* 4. ROOM COLLECTION */}
       <section
         id="rooms"
-        className="py-16 lg:py-20 bg-surface-container-low border-b border-outline-variant scroll-mt-20"
+        className="cv-auto py-16 lg:py-20 bg-surface-container-low border-b border-outline-variant scroll-mt-20"
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col gap-10">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
@@ -262,8 +265,10 @@ export const HomeView: React.FC<HomeViewProps> = ({
               >
                 <div>
                   <ResilientImage
-                    src={room.images[0].src}
+                    asset={room.images[0].asset}
+                    sizes="(max-width: 1023px) 100vw, 33vw"
                     alt={room.images[0].alt}
+                    loading="lazy"
                     fallbackTitle={room.name}
                     className="w-full aspect-[4/3] object-cover border-b border-outline-variant"
                   />
@@ -318,7 +323,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
       </section>
 
       {/* 5. AMENITIES */}
-      <section className="py-16 lg:py-20 bg-surface border-b border-outline-variant">
+      <section className="cv-auto py-16 lg:py-20 bg-surface border-b border-outline-variant">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col gap-10">
           <div className="flex flex-col gap-2 max-w-xl">
             <span className="font-label text-xs font-semibold uppercase tracking-wider text-tertiary">
@@ -348,7 +353,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
       {/* 6. EXPERIENCES (Alternating Editorial Layout) */}
       <section
         id="experiences"
-        className="py-16 lg:py-20 bg-surface-container-low border-b border-outline-variant scroll-mt-20"
+        className="cv-auto py-16 lg:py-20 bg-surface-container-low border-b border-outline-variant scroll-mt-20"
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col gap-12">
           <div className="flex flex-col gap-2 max-w-2xl">
@@ -369,10 +374,12 @@ export const HomeView: React.FC<HomeViewProps> = ({
                   className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center"
                 >
                   <div className={`lg:col-span-6 ${isReversed ? 'lg:order-2' : ''}`}>
-                    {exp.visualType === 'photo' && exp.imageSrc ? (
+                    {exp.visualType === 'photo' && exp.asset ? (
                       <ResilientImage
-                        src={exp.imageSrc}
+                        asset={exp.asset}
+                        sizes="(max-width: 1023px) 100vw, 50vw"
                         alt={exp.imageAlt || exp.title}
+                        loading="lazy"
                         fallbackTitle={exp.title}
                         className="w-full aspect-[4/3] object-cover rounded-md border border-outline-variant"
                       />
@@ -408,7 +415,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
       {/* 7. ASYMMETRIC PHOTO GALLERY + LIGHTBOX */}
       <section
         id="gallery"
-        className="py-16 lg:py-20 bg-surface border-b border-outline-variant scroll-mt-20"
+        className="cv-auto py-16 lg:py-20 bg-surface border-b border-outline-variant scroll-mt-20"
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col gap-8">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
@@ -435,8 +442,10 @@ export const HomeView: React.FC<HomeViewProps> = ({
               >
                 <div className="overflow-hidden">
                   <ResilientImage
-                    src={item.src}
+                    asset={item.asset}
+                    sizes={item.sizes}
                     alt={item.alt}
+                    loading="lazy"
                     fallbackTitle={item.label}
                     className={`w-full ${item.heightClass} object-cover transition-transform duration-300 group-hover:scale-[1.02]`}
                   />
@@ -451,7 +460,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
       </section>
 
       {/* 8. ILLUSTRATIVE SAMPLE TESTIMONIALS */}
-      <section className="py-16 lg:py-20 bg-surface-container-high border-b border-outline-variant">
+      <section className="cv-auto py-16 lg:py-20 bg-surface-container-high border-b border-outline-variant">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col gap-10">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
             <div className="flex flex-col gap-2">
@@ -493,7 +502,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
       {/* 9. LOCATION & NEARBY ATTRACTIONS */}
       <section
         id="location"
-        className="py-16 lg:py-20 bg-surface border-b border-outline-variant scroll-mt-20"
+        className="cv-auto py-16 lg:py-20 bg-surface border-b border-outline-variant scroll-mt-20"
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
           <div className="lg:col-span-5 flex flex-col gap-6">
@@ -578,7 +587,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
       </section>
 
       {/* 10. ACCESSIBLE FAQ ACCORDION */}
-      <section className="py-16 lg:py-20 bg-surface-container-low border-b border-outline-variant">
+      <section className="cv-auto py-16 lg:py-20 bg-surface-container-low border-b border-outline-variant">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col gap-10">
           <div className="flex flex-col gap-2 text-center items-center">
             <span className="font-label text-xs font-semibold uppercase tracking-wider text-tertiary">
@@ -626,11 +635,14 @@ export const HomeView: React.FC<HomeViewProps> = ({
       </section>
 
       {/* 11. FINAL BOOKING CTA */}
-      <section className="relative min-h-[400px] sm:min-h-[460px] flex items-center justify-center text-center bg-deep-forest-green text-warm-ivory overflow-hidden">
+      <section className="cv-auto relative min-h-[400px] sm:min-h-[460px] flex items-center justify-center text-center bg-deep-forest-green text-warm-ivory overflow-hidden">
         <ResilientImage
-          src="/src/assets/images/himalayan_dusk_bonfire_1796582476502.jpg"
+          asset="dusk-bonfire"
+          sizes="100vw"
           alt="Cinematic Himalayan mountain ridges at dusk"
+          loading="lazy"
           fallbackTitle="The Mountains Are Calling"
+          pictureClassName="contents"
           className="absolute inset-0 w-full h-full object-cover"
         />
         <div className="absolute inset-0 bg-deep-forest-green/75" aria-hidden="true" />
@@ -673,13 +685,17 @@ export const HomeView: React.FC<HomeViewProps> = ({
         </button>
       </div>
 
-      {/* Gallery Lightbox */}
-      <GalleryLightbox
-        items={GALLERY_ITEMS}
-        activeIndex={lightboxIndex}
-        onClose={() => setLightboxIndex(null)}
-        onSelectIndex={(idx) => setLightboxIndex(idx)}
-      />
+      {/* Lazy-Loaded Gallery Lightbox (downloaded only on demand) */}
+      {lightboxIndex !== null && (
+        <Suspense fallback={null}>
+          <GalleryLightbox
+            items={GALLERY_ITEMS}
+            activeIndex={lightboxIndex}
+            onClose={() => setLightboxIndex(null)}
+            onSelectIndex={(idx) => setLightboxIndex(idx)}
+          />
+        </Suspense>
+      )}
 
       {/* Directions & Arrival Info Modal */}
       {directionsOpen && (
@@ -742,4 +758,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
       )}
     </div>
   );
-};
+  }
+);
+
+HomeView.displayName = 'HomeView';

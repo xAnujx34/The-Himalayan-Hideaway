@@ -1,3 +1,5 @@
+import { ImageAssetKey } from './images';
+
 export type RoomId = 'valley' | 'pinewood' | 'cottage';
 export type RoomPreference = 'any' | RoomId;
 
@@ -17,7 +19,7 @@ export interface RoomData {
     label: string;
   }[];
   images: {
-    src: string;
+    asset: ImageAssetKey;
     alt: string;
     caption: string;
   }[];
@@ -49,17 +51,17 @@ export const ROOMS: RoomData[] = [
     ],
     images: [
       {
-        src: '/src/assets/images/room_valley_view_1796582475194.jpg',
+        asset: 'room-valley',
         alt: 'The Valley View room with queen-size teak bed and corner mountain windows',
         caption: 'Corner Window Sanctuary',
       },
       {
-        src: '/src/assets/images/welcome_veranda_tea_1796582475459.jpg',
+        asset: 'welcome-veranda',
         alt: 'Shared timber veranda overlooking misty Mussoorie hills with morning ginger tea',
         caption: 'Morning Chai on the Veranda',
       },
       {
-        src: '/src/assets/images/hero_cottage_mist_1796582475173.jpg',
+        asset: 'hero-cottage',
         alt: 'Exterior stone and timber façade among misty deodar pines',
         caption: 'Deodar Ridge Setting',
       },
@@ -90,17 +92,17 @@ export const ROOMS: RoomData[] = [
     ],
     images: [
       {
-        src: '/src/assets/images/room_pinewood_suite_1796582475370.jpg',
+        asset: 'room-pinewood',
         alt: 'The Pinewood Suite with king-size bed and French doors opening onto a private balcony',
         caption: 'Cedar Suite & Private Balcony',
       },
       {
-        src: '/src/assets/images/welcome_veranda_tea_1796582475459.jpg',
+        asset: 'welcome-veranda',
         alt: 'Morning tea service overlooking misty Himalayan ridges',
         caption: 'Sunrise Breakfast & Chai',
       },
       {
-        src: '/src/assets/images/himalayan_dusk_bonfire_1796582476502.jpg',
+        asset: 'dusk-bonfire',
         alt: 'Twilight mountain terrace and stone bonfire pit',
         caption: 'Evening Terrace Views',
       },
@@ -131,17 +133,17 @@ export const ROOMS: RoomData[] = [
     ],
     images: [
       {
-        src: '/src/assets/images/room_himalayan_cottage_1796582475963.jpg',
+        asset: 'room-cottage',
         alt: 'The Himalayan Cottage living area with stone fireplace and panoramic mountain windows',
         caption: 'Stone Hearth & Living Space',
       },
       {
-        src: '/src/assets/images/hero_cottage_mist_1796582475173.jpg',
+        asset: 'hero-cottage',
         alt: 'Private cottage exterior surrounded by misty deodar pines',
         caption: 'Private Cottage Exterior',
       },
       {
-        src: '/src/assets/images/welcome_veranda_tea_1796582475459.jpg',
+        asset: 'welcome-veranda',
         alt: 'Outdoor timber veranda with morning tea overlooking Mussoorie hills',
         caption: 'Outdoor Seating & Valley Mist',
       },

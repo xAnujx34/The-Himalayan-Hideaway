@@ -20,23 +20,26 @@ const HOME_NAV_LINKS = [
   { label: 'Location', sectionId: 'location' },
 ];
 
-export const Header: React.FC<HeaderProps> = ({
-  activePage,
-  onNavigateHome,
-  onNavigateEnquiry,
-  subpageRightLabel,
-}) => {
-  const [scrolled, setScrolled] = useState(false);
-  const [mobileDrawerOpen, setMobileDrawerOpen] = useState(false);
+export const Header: React.FC<HeaderProps> = React.memo(
+  ({ activePage, onNavigateHome, onNavigateEnquiry, subpageRightLabel }) => {
+    const [scrolled, setScrolled] = useState(false);
+    const [mobileDrawerOpen, setMobileDrawerOpen] = useState(false);
 
-  useEffect(() => {
-    const onScroll = () => {
-      setScrolled(window.scrollY > 60);
-    };
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
-  }, []);
+    useEffect(() => {
+      let ticking = false;
+      const onScroll = () => {
+        if (ticking) return;
+        ticking = true;
+        window.requestAnimationFrame(() => {
+          const isScrolled = window.scrollY > 60;
+          setScrolled((prev) => (prev === isScrolled ? prev : isScrolled));
+          ticking = false;
+        });
+      };
+      onScroll();
+      window.addEventListener('scroll', onScroll, { passive: true });
+      return () => window.removeEventListener('scroll', onScroll);
+    }, []);
 
   useEffect(() => {
     if (!mobileDrawerOpen) return;
@@ -101,8 +104,8 @@ export const Header: React.FC<HeaderProps> = ({
     <>
       <header
         id="site-header"
-        className={`sticky top-0 z-40 transition-colors duration-300 text-warm-ivory border-b border-warm-ivory/15 ${
-          scrolled ? 'bg-deep-forest-green shadow-sm' : 'bg-deep-forest-green/85 backdrop-blur-sm'
+        className={`sticky top-0 z-40 transition-colors duration-200 text-warm-ivory border-b border-warm-ivory/15 ${
+          scrolled ? 'bg-deep-forest-green' : 'bg-deep-forest-green/92'
         }`}
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 lg:h-20 flex items-center justify-between gap-8">
@@ -237,4 +240,7 @@ export const Header: React.FC<HeaderProps> = ({
       )}
     </>
   );
-};
+  }
+);
+
+Header.displayName = 'Header';

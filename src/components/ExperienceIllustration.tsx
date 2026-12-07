@@ -4,7 +4,8 @@ interface ExperienceIllustrationProps {
   variant: 'nature-walk' | 'garhwali-cuisine' | 'local-sightseeing';
 }
 
-export const ExperienceIllustration: React.FC<ExperienceIllustrationProps> = ({ variant }) => {
+export const ExperienceIllustration: React.FC<ExperienceIllustrationProps> = React.memo(
+  ({ variant }) => {
   if (variant === 'nature-walk') {
     return (
       <div
@@ -89,4 +90,7 @@ export const ExperienceIllustration: React.FC<ExperienceIllustrationProps> = ({ 
       </div>
     </div>
   );
-};
+  }
+);
+
+ExperienceIllustration.displayName = 'ExperienceIllustration';

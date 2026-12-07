@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import { AlertCircle, Calendar, ArrowRight, Info, MessageSquare } from 'lucide-react';
 import { propertyConfig } from '../config/propertyConfig';
 import {
@@ -26,18 +26,37 @@ interface BookingEnquiryBarProps {
   onProceedToForm: (validatedDraft: EnquiryDraft) => void;
 }
 
-export const BookingEnquiryBar: React.FC<BookingEnquiryBarProps> = ({
-  draft,
-  onChangeDraft,
-  onProceedToForm,
-}) => {
-  const [submittedSummary, setSubmittedSummary] = useState(false);
-  const [errors, setErrors] = useState<string[]>([]);
+export const BookingEnquiryBar: React.FC<BookingEnquiryBarProps> = React.memo(
+  ({ draft, onChangeDraft, onProceedToForm }) => {
+    const [submittedSummary, setSubmittedSummary] = useState(false);
+    const [errors, setErrors] = useState<string[]>([]);
 
-  const today = getTodayDateString();
-  const nights = calculateNights(draft.checkIn, draft.checkOut);
-  const selectedRoom = draft.roomPreference === 'any' ? undefined : getRoomById(draft.roomPreference);
-  const estimatedSubtotal = selectedRoom && nights > 0 ? nights * selectedRoom.startingRate : null;
+    const today = getTodayDateString();
+    const nights = calculateNights(draft.checkIn, draft.checkOut);
+    const selectedRoom = draft.roomPreference === 'any' ? undefined : getRoomById(draft.roomPreference);
+    const estimatedSubtotal = selectedRoom && nights > 0 ? nights * selectedRoom.startingRate : null;
+
+    const whatsappHref = useMemo(() => {
+      if (propertyConfig.demoMode || !/^\d{10,15}$/.test(propertyConfig.whatsappNumber.trim())) {
+        return null;
+      }
+      const lines = [
+        'Hello, I would like to enquire about a stay at The Himalayan Hideaway.',
+        `Check-in: ${formatReadableDate(draft.checkIn)} (${draft.checkIn})`,
+        `Check-out: ${formatReadableDate(draft.checkOut)} (${draft.checkOut})`,
+        `Number of nights: ${nights}`,
+        `Adults: ${draft.adults}`,
+        `Children: ${draft.children}`,
+        `Room preference: ${selectedRoom ? selectedRoom.name : 'Any available room'}`,
+        ...(estimatedSubtotal !== null && selectedRoom
+          ? [
+              `Estimated accommodation cost: ${formatINR(estimatedSubtotal)} (${nights} × ${formatINR(selectedRoom.startingRate)})`,
+            ]
+          : []),
+        'Please confirm availability and final pricing.',
+      ];
+      return `https://wa.me/${propertyConfig.whatsappNumber.trim()}?text=${encodeURIComponent(lines.join('\n'))}`;
+    }, [draft.checkIn, draft.checkOut, draft.adults, draft.children, nights, selectedRoom, estimatedSubtotal]);
 
   const handleFieldChange = (patch: Partial<EnquiryDraft>) => {
     const updated = { ...draft, ...patch };
@@ -220,25 +239,9 @@ export const BookingEnquiryBar: React.FC<BookingEnquiryBarProps> = ({
           </div>
 
           <div className="flex flex-wrap items-center gap-2.5 shrink-0">
-            {!propertyConfig.demoMode && /^\d{10,15}$/.test(propertyConfig.whatsappNumber.trim()) && (
+            {whatsappHref && (
               <a
-                href={`https://wa.me/${propertyConfig.whatsappNumber.trim()}?text=${encodeURIComponent(
-                  [
-                    'Hello, I would like to enquire about a stay at The Himalayan Hideaway.',
-                    `Check-in: ${formatReadableDate(draft.checkIn)} (${draft.checkIn})`,
-                    `Check-out: ${formatReadableDate(draft.checkOut)} (${draft.checkOut})`,
-                    `Number of nights: ${nights}`,
-                    `Adults: ${draft.adults}`,
-                    `Children: ${draft.children}`,
-                    `Room preference: ${selectedRoom ? selectedRoom.name : 'Any available room'}`,
-                    ...(estimatedSubtotal !== null && selectedRoom
-                      ? [
-                          `Estimated accommodation cost: ${formatINR(estimatedSubtotal)} (${nights} × ${formatINR(selectedRoom.startingRate)})`,
-                        ]
-                      : []),
-                    'Please confirm availability and final pricing.',
-                  ].join('\n')
-                )}`}
+                href={whatsappHref}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-primary text-on-primary rounded-sm hover:bg-secondary transition-colors duration-150 font-label text-xs font-semibold uppercase tracking-wider whitespace-nowrap"
@@ -260,4 +263,7 @@ export const BookingEnquiryBar: React.FC<BookingEnquiryBarProps> = ({
       )}
     </form>
   );
-};
+  }
+);
+
+BookingEnquiryBar.displayName = 'BookingEnquiryBar';

@@ -335,13 +335,12 @@ export const BookingEnquiryView: React.FC<BookingEnquiryViewProps> = ({
       <aside className="lg:col-span-5 flex flex-col gap-6">
         <div className="bg-surface-container-high border border-outline-variant rounded-md overflow-hidden">
           <ResilientImage
-            src={
-              selectedRoom
-                ? selectedRoom.images[0].src
-                : '/src/assets/images/hero_cottage_mist_1796582475173.jpg'
-            }
+            asset={selectedRoom ? selectedRoom.images[0].asset : 'hero-cottage'}
+            sizes="(max-width: 1023px) 100vw, 42vw"
             alt={selectedRoom ? selectedRoom.images[0].alt : 'The Himalayan Hideaway in Mussoorie'}
             loading="eager"
+            decoding="sync"
+            fetchPriority="high"
             fallbackTitle={selectedRoom ? selectedRoom.name : propertyConfig.propertyName}
             className="w-full aspect-[4/3] object-cover border-b border-outline-variant"
           />
@@ -488,3 +487,5 @@ export const BookingEnquiryView: React.FC<BookingEnquiryViewProps> = ({
     </main>
   );
 };
+
+export default BookingEnquiryView;

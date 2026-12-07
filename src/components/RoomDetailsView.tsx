@@ -134,9 +134,12 @@ export const RoomDetailsView: React.FC<RoomDetailsViewProps> = ({
       <div className="grid grid-cols-1 md:grid-cols-12 gap-4">
         <div className="md:col-span-8 relative">
           <ResilientImage
-            src={mainPhoto.src}
+            asset={mainPhoto.asset}
+            sizes="(max-width: 767px) 100vw, 66vw"
             alt={mainPhoto.alt}
             loading="eager"
+            decoding="sync"
+            fetchPriority="high"
             fallbackTitle={room.name}
             className="w-full h-[280px] sm:h-[420px] object-cover rounded-md border border-outline-variant"
           />
@@ -153,8 +156,10 @@ export const RoomDetailsView: React.FC<RoomDetailsViewProps> = ({
               className="group text-left rounded-md overflow-hidden border border-outline-variant hover:border-primary transition-colors cursor-pointer bg-surface-container-low"
             >
               <ResilientImage
-                src={img.src}
+                asset={img.asset}
+                sizes="(max-width: 767px) 50vw, 33vw"
                 alt={img.alt}
+                loading="lazy"
                 fallbackTitle={img.caption}
                 className="w-full h-[140px] md:h-[200px] object-cover transition-transform duration-300 group-hover:scale-[1.02]"
               />
@@ -262,3 +267,5 @@ export const RoomDetailsView: React.FC<RoomDetailsViewProps> = ({
     </main>
   );
 };
+
+export default RoomDetailsView;

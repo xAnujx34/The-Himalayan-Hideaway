@@ -9,11 +9,8 @@ interface FooterProps {
   onOpenBookingEnquiry: () => void;
 }
 
-export const Footer: React.FC<FooterProps> = ({
-  onNavigateHome,
-  onOpenRoomDetails,
-  onOpenBookingEnquiry,
-}) => {
+export const Footer: React.FC<FooterProps> = React.memo(
+  ({ onNavigateHome, onOpenRoomDetails, onOpenBookingEnquiry }) => {
   const [policiesOpen, setPoliciesOpen] = useState(false);
   const currentYear = new Date().getFullYear();
 
@@ -21,7 +18,7 @@ export const Footer: React.FC<FooterProps> = ({
     <>
       <footer
         id="contact"
-        className="bg-primary text-on-primary pt-12 pb-24 md:pb-10 border-t border-antique-gold/30 scroll-mt-20"
+        className="cv-auto bg-primary text-on-primary pt-12 pb-24 md:pb-10 border-t border-antique-gold/30 scroll-mt-20"
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 md:grid-cols-12 gap-8 pb-10 border-b border-warm-ivory/15">
@@ -209,4 +206,7 @@ export const Footer: React.FC<FooterProps> = ({
       )}
     </>
   );
-};
+  }
+);
+
+Footer.displayName = 'Footer';
